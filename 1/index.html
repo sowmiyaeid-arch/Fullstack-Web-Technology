@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Drive Students</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        /* Odd rows */
+        #studentList li:nth-child(odd) {
+            background-color: #f2f2f2;
+        }
+
+        /* Even rows */
+        #studentList li:nth-child(even) {
+            background-color: #d6eaf8;
+        }
+
+        #studentList li {
+            padding: 10px;
+            margin: 5px;
+            list-style: none;
+            border-radius: 5px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Campus Drive Students</h2>
+
+<ul id="studentList">
+    <li>John Doe - Google</li>
+    <li>Jane Smith - Amazon</li>
+    <li>Rahul Kumar - Microsoft</li>
+</ul>
+
+<h3>Add New Student</h3>
+<input type="text" id="studentName" placeholder="Student Name">
+<input type="text" id="companyName" placeholder="Company Name">
+<button onclick="addStudent()">Add</button>
+
+<br><br>
+<button onclick="loadStudents()">Load More Students (AJAX)</button>
+
+<!-- Hidden JSON data (simulating AJAX source) -->
+<script id="jsonData" type="application/json">
+{
+    "students": [
+        { "name": "Amit Sharma", "company": "Infosys" },
+        { "name": "Priya Singh", "company": "TCS" },
+        { "name": "Karan Patel", "company": "Wipro" }
+    ]
+}
+</script>
+
+<script>
+    // Add new student
+    function addStudent() {
+        let name = document.getElementById("studentName").value;
+        let company = document.getElementById("companyName").value;
+
+        if (name === "" || company === "") {
+            alert("Please enter both fields!");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.textContent = name + " - " + company;
+
+        document.getElementById("studentList").appendChild(li);
+
+        document.getElementById("studentName").value = "";
+        document.getElementById("companyName").value = "";
+    }
+
+    // Simulated AJAX using embedded JSON
+    function loadStudents() {
+        let jsonText = document.getElementById("jsonData").textContent;
+        let data = JSON.parse(jsonText);
+
+        let list = document.getElementById("studentList");
+
+        data.students.forEach(student => {
+            let li = document.createElement("li");
+            li.textContent = student.name + " - " + student.company;
+            list.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
